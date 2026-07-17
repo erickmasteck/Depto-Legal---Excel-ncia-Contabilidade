@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Coleta de Dados — Contrato Social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0F1E3D;
+    --navy-2: #16295A;
+    --gold: #B8934A;
+    --gold-light: #E4CFA0;
+    --cream: #F7F5EF;
+    --paper: #FFFFFF;
+    --ink: #1C2333;
+    --ink-soft: #5B6478;
+    --line: #E2DFD6;
+    --red: #B4432E;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+  }
+  .app{
+    display:block;
+    min-height:100vh;
+  }
+  .form-col{
+    max-width:840px;
+    margin:0 auto;
+  }
+  @media (max-width: 980px){
+    .form-col{
+      padding: 24px 18px 100px;
+    }
+  }
+  @media (max-width: 560px){
+    .grid, .grid.g3, .grid.g4{grid-template-columns: 1fr !important;}
+    .span2,.span3,.span4{grid-column: span 1 !important;}
+    .brand-text h1{font-size:18px;}
+    .footer-actions{flex-direction:column; align-items:stretch;}
+    .footer-actions .primary-btn, .footer-actions .secondary-btn{width:100%; justify-content:center;}
+    .quota-table{display:block; overflow-x:auto; white-space:nowrap;}
+    .card{padding:16px 16px;}
+    .paper{padding:26px 20px;}
+  }
+
+  /* ---------- LEFT: FORM ---------- */
+  .form-col{
+    padding: 40px 48px 120px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .brand svg{flex-shrink:0;}
+  .brand-text h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:22px;
+    color:var(--navy);
+    margin:0;
+    letter-spacing:0.2px;
+  }
+  .brand-text p{
+    margin:2px 0 0;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+  }
+  .brand-icon-badge{
+    width:44px;
+    height:44px;
+    border-radius:8px;
+    background:var(--navy);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-icon-badge img{
+    width:30px;
+    height:30px;
+    object-fit:contain;
+  }
+  .intro{
+    color:var(--ink-soft);
+    font-size:13px;
+    line-height:1.6;
+    max-width:560px;
+    margin: 18px 0 36px;
+    border-left: 2px solid var(--gold);
+    padding-left: 14px;
+  }
+
+  .section{
+    margin-bottom: 34px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .section-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--gold);
+    border:1px solid var(--gold-light);
+    border-radius:3px;
+    padding:2px 6px;
+  }
+  .section-head h2{
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    font-weight:600;
+    color:var(--navy);
+    margin:0;
+  }
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .card-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+  }
+  .card-title span{
+    font-weight:600;
+    font-size:13px;
+    color:var(--navy-2);
+  }
+  .remove-btn{
+    background:none;
+    border:none;
+    color:var(--red);
+    font-size:12px;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    padding:2px 6px;
+  }
+  .remove-btn:hover{text-decoration:underline;}
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:12px;
+  }
+  .grid.g3{grid-template-columns: repeat(3, 1fr);}
+  .grid.g4{grid-template-columns: repeat(4, 1fr);}
+  .span2{grid-column: span 2;}
+  .span3{grid-column: span 3;}
+  .span4{grid-column: span 4;}
+  @media (max-width: 700px){
+    .grid, .grid.g3, .grid.g4{grid-template-columns: 1fr 1fr;}
+    .span2,.span3,.span4{grid-column: span 2;}
+  }
+
+  label{
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    color:var(--ink-soft);
+    letter-spacing:0.2px;
+    margin-bottom:5px;
+  }
+  label .opt{
+    font-weight:400;
+    font-style:italic;
+    color:#9A9585;
+  }
+  input[type=text], input[type=date], input[type=number], select, textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:9px 10px;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    color:var(--ink);
+    background:#FCFBF8;
+    transition: border-color .15s, background .15s;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+    background:#fff;
+  }
+  .field{margin-bottom:0;}
+
+  .add-btn{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:9px 16px;
+    font-size:12px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition: background .15s;
+  }
+  .add-btn:hover{background:var(--navy-2);}
+
+  .cnae-sec-block{
+    margin-top:16px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+  }
+  .cnae-sec-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .cnae-sec-row input{flex:1;}
+  .cnae-sec-row .remove-btn{
+    flex-shrink:0;
+    white-space:nowrap;
+  }
+  .add-btn-sm{
+    background:transparent;
+    color:var(--navy-2);
+    border:1px dashed var(--gold);
+    border-radius:6px;
+    padding:7px 14px;
+    font-size:11.5px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+  }
+  .add-btn-sm:hover{background:rgba(184,147,74,0.08);}
+
+  input[type=file]{
+    width:100%;
+    border:1px dashed var(--line);
+    border-radius:6px;
+    padding:8px 10px;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    color:var(--ink-soft);
+    background:#FCFBF8;
+  }
+  .doc-preview{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:6px;
+    font-size:11.5px;
+    color:var(--navy-2);
+    background:rgba(184,147,74,0.1);
+    border-radius:5px;
+    padding:5px 8px;
+  }
+  .doc-preview .remove-btn{
+    margin-left:auto;
+    font-size:11px;
+  }
+
+  .radio-row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:2px;
+  }
+  .radio-opt{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:12.5px;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .radio-opt input{width:auto;}
+
+  .quota-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:12.5px;
+  }
+  .quota-table th{
+    text-align:left;
+    color:var(--ink-soft);
+    font-weight:600;
+    font-size:11px;
+    padding:6px 8px;
+    border-bottom:1px solid var(--line);
+  }
+  .quota-table td{
+    padding:6px 8px;
+    border-bottom:1px solid var(--line);
+  }
+  .quota-table input{padding:6px 8px; font-size:12.5px;}
+  .quota-total-row td{
+    font-weight:700;
+    color:var(--navy);
+  }
+  .quota-warn{
+    color:var(--red);
+    font-size:11.5px;
+    margin-top:6px;
+    display:none;
+  }
+
+  .admin-check-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .admin-check{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    padding:8px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:#FCFBF8;
+  }
+  .admin-check input{width:auto;}
+  .empty-note{
+    font-size:12px;
+    color:#9A9585;
+    font-style:italic;
+  }
+
+  .footer-actions{
+    position:sticky;
+    bottom:0;
+    background:linear-gradient(to top, var(--cream) 70%, transparent);
+    padding: 24px 0 4px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .primary-btn{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:13px 26px;
+    font-size:13px;
+    font-weight:700;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .primary-btn:hover{background:var(--navy-2);}
+  .secondary-btn{
+    background:transparent;
+    color:var(--navy);
+    border:1px solid var(--navy);
+    border-radius:8px;
+    padding:12px 20px;
+    font-size:13px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+  }
+  .secondary-btn:hover{background:rgba(15,30,61,0.06);}
+  .status-msg{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .consent-box{
+    background:#FCFBF8;
+    border:1px solid var(--gold-light);
+    border-radius:8px;
+    padding:14px 16px;
+    margin-top:8px;
+  }
+  .consent-label{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-size:12.5px;
+    color:var(--ink);
+    line-height:1.5;
+    cursor:pointer;
+  }
+  .consent-label input{
+    width:auto;
+    margin-top:2px;
+    flex-shrink:0;
+  }
+  .primary-btn:disabled, .secondary-btn:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+  }
+  .footer-note{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-top:8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= FORM COLUMN ================= -->
+  <div class="form-col">
+    <div class="brand">
+      <div class="brand-icon-badge">
+        <img src="https://excelenciacontabilidade.com.br/wp-content/uploads/2026/07/logo_excelencia.png" alt="Excelência Contabilidade">
+      </div>
+      <div class="brand-text">
+        <h1>Coleta de Dados — Contrato Social</h1>
+        <p>Excelência Contabilidade · Departamento Societário</p>
+      </div>
+    </div>
+    <p class="intro">Preencha seus dados e os dados da empresa a ser constituída. Ao final, baixe o arquivo e envie por e-mail para o escritório — essas informações serão usadas para elaborar o contrato social.</p>
+
+    <!-- SÓCIOS -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>Sócios</h2>
+      </div>
+      <div id="socios-container"></div>
+      <button class="add-btn" onclick="addSocio()">+ Adicionar sócio</button>
+    </div>
+
+    <!-- EMPRESA -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Dados da empresa</h2>
+      </div>
+      <div class="card">
+        <div class="grid">
+          <div class="field span2">
+            <label>Razão social</label>
+            <input type="text" id="e_razaoSocial" oninput="render()" placeholder="Ex: 123 Restaurante LTDA">
+          </div>
+          <div class="field span2">
+            <label>Nome fantasia</label>
+            <input type="text" id="e_nomeFantasia" oninput="render()" placeholder="Ex: 123 Restaurante">
+          </div>
+          <div class="field">
+            <label>Indicação fiscal <span class="opt">(matrícula/inscrição do imóvel)</span></label>
+            <input type="text" id="e_indicacaoFiscal" oninput="render()">
+          </div>
+          <div class="field">
+            <label>Metragem do imóvel (m²)</label>
+            <input type="text" id="e_metragem" oninput="render()" placeholder="Ex: 45,00">
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+        <label style="margin-bottom:8px;">Endereço da sede</label>
+        <div class="grid g4">
+          <div class="field span2"><label>Logradouro</label><input type="text" id="e_end_rua" oninput="render()"></div>
+          <div class="field"><label>Número</label><input type="text" id="e_end_numero" oninput="render()"></div>
+          <div class="field"><label>Complemento <span class="opt">(opc.)</span></label><input type="text" id="e_end_complemento" oninput="render()"></div>
+          <div class="field span2"><label>Bairro</label><input type="text" id="e_end_bairro" oninput="render()"></div>
+          <div class="field"><label>Cidade</label><input type="text" id="e_end_cidade" oninput="render()" placeholder="Curitiba"></div>
+          <div class="field"><label>UF</label><input type="text" id="e_end_uf" oninput="render()" placeholder="PR" maxlength="2"></div>
+          <div class="field span2"><label>CEP</label><input type="text" id="e_end_cep" oninput="render()" placeholder="00000-000"></div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+        <div class="grid">
+          <div class="field span2">
+            <label>Objeto social / atividade</label>
+            <input type="text" id="e_objetoSocial" oninput="render()" placeholder="Ex: Restaurante, lanchonete">
+          </div>
+          <div class="field span2">
+            <label>CNAE principal</label>
+            <input type="text" id="e_cnae" oninput="render()" placeholder="0000-0/00">
+          </div>
+        </div>
+
+        <div class="cnae-sec-block">
+          <label style="margin-bottom:8px;">CNAEs secundários <span class="opt">(opc.)</span></label>
+          <div id="cnae-sec-container"></div>
+          <button type="button" class="add-btn-sm" onclick="addCnaeSecundario()">+ Adicionar CNAE secundário</button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+        <div class="grid">
+          <div class="field">
+            <label>E-mail da empresa</label>
+            <input type="text" id="e_email" oninput="render()" placeholder="contato@empresa.com.br">
+          </div>
+          <div class="field">
+            <label>Telefone da empresa</label>
+            <input type="text" id="e_telefone" oninput="render()" placeholder="(41) 00000-0000">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CAPITAL SOCIAL -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>Capital social e quotas</h2>
+      </div>
+      <div class="card">
+        <div class="grid g4">
+          <div class="field">
+            <label>Capital social (R$)</label>
+            <input type="number" id="c_valorTotal" oninput="render()" placeholder="10000.00" step="0.01">
+          </div>
+          <div class="field span2">
+            <label>Valor nominal da quota (R$)</label>
+            <input type="number" id="c_valorNominal" oninput="render()" value="1.00" step="0.01">
+          </div>
+        </div>
+
+        <table class="quota-table" id="quota-table">
+          <thead>
+            <tr><th>Sócio</th><th style="width:100px">Quotas</th><th style="width:80px">%</th></tr>
+          </thead>
+          <tbody id="quota-tbody"></tbody>
+        </table>
+        <div class="quota-warn" id="quota-warn">⚠ A soma das quotas não bate com o total de quotas do capital social.</div>
+      </div>
+    </div>
+
+    <!-- ADMINISTRAÇÃO -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Administração</h2>
+      </div>
+      <div class="card">
+        <label style="margin-bottom:10px;">Quem administrará a sociedade</label>
+        <div class="admin-check-list" id="admin-list"></div>
+        <div class="radio-row" style="margin-top:16px;">
+          <label style="margin:0;">Pró-labore:</label>
+          <label class="radio-opt"><input type="radio" name="prolabore" value="fixado" checked onchange="render()"> A ser fixado de comum acordo</label>
+          <label class="radio-opt"><input type="radio" name="prolabore" value="dispensado" onchange="render()"> Dispensado</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="consent-box">
+      <label class="consent-label">
+        <input type="checkbox" id="consent-check" onchange="toggleConsent()">
+        Revisei os dados preenchidos e autorizo o envio ao escritório Excelência Contabilidade para fins de elaboração do contrato social.
+      </label>
+    </div>
+
+    <div class="footer-actions">
+      <button class="primary-btn" id="download-btn" onclick="downloadJSON()" disabled>⬇ Baixar dados preenchidos</button>
+      <button class="secondary-btn" id="email-btn" onclick="sendByEmail()" disabled>✉ Enviar por e-mail</button>
+      <span class="status-msg" id="status-msg"></span>
+    </div>
+    <p class="footer-note">Depois de baixar o arquivo, clique em "Enviar por e-mail", anexe o arquivo baixado na mensagem que abrir, e envie.</p>
+  </div>
+
+</div>
+
+<script>
+let socios = [];
+let socioIdCounter = 0;
+let cnaesSecundarios = [];
+let cnaeIdCounter = 0;
+
+function addCnaeSecundario(){
+  cnaeIdCounter++;
+  cnaesSecundarios.push({ id: cnaeIdCounter, valor:'' });
+  renderCnaeSecundarios();
+  render();
+}
+
+function removeCnaeSecundario(id){
+  cnaesSecundarios = cnaesSecundarios.filter(c => c.id !== id);
+  renderCnaeSecundarios();
+  render();
+}
+
+function updateCnaeSecundario(id, value){
+  const c = cnaesSecundarios.find(c => c.id === id);
+  if(c) c.valor = value;
+  render();
+}
+
+function renderCnaeSecundarios(){
+  const container = document.getElementById('cnae-sec-container');
+  if(cnaesSecundarios.length === 0){
+    container.innerHTML = '<p class="empty-note">Nenhum CNAE secundário adicionado.</p>';
+    return;
+  }
+  container.innerHTML = cnaesSecundarios.map(c => `
+    <div class="cnae-sec-row">
+      <input type="text" value="${c.valor}" oninput="updateCnaeSecundario(${c.id},this.value)" placeholder="0000-0/00">
+      <button class="remove-btn" onclick="removeCnaeSecundario(${c.id})">remover</button>
+    </div>
+  `).join('');
+}
+
+function newSocio(){
+  socioIdCounter++;
+  return {
+    id: socioIdCounter,
+    nome:'', nacionalidade:'Brasileira', estadoCivil:'Solteiro(a)', regimeBens:'',
+    profissao:'', nascimento:'', rg:'', orgaoEmissor:'', cnh:'', cpf:'',
+    email:'', telefone:'',
+    end_rua:'', end_numero:'', end_complemento:'', end_bairro:'', end_cidade:'', end_uf:'', end_cep:'',
+    quotas: '',
+    docs: []
+  };
+}
+
+function addSocio(){
+  socios.push(newSocio());
+  renderSocios();
+  render();
+}
+
+function removeSocio(id){
+  socios = socios.filter(s => s.id !== id);
+  renderSocios();
+  render();
+}
+
+function updateSocio(id, field, value){
+  const s = socios.find(s => s.id === id);
+  if(s) s[field] = value;
+  render();
+}
+
+function handleFileUpload(socioId, inputEl){
+  const files = Array.from(inputEl.files || []);
+  if(files.length === 0) return;
+  const s = socios.find(s => s.id === socioId);
+  if(!s) return;
+  let pending = files.length;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e){
+      s.docs.push({ name: file.name, type: file.type, dataUrl: e.target.result });
+      pending--;
+      if(pending === 0){
+        renderSocios();
+        render();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removeDoc(socioId, index){
+  const s = socios.find(s => s.id === socioId);
+  if(s) s.docs.splice(index, 1);
+  renderSocios();
+  render();
+}
+
+function renderSocios(){
+  const container = document.getElementById('socios-container');
+  if(socios.length === 0){
+    container.innerHTML = '<p class="empty-note">Nenhum sócio adicionado ainda.</p>';
+    renderAdminList();
+    renderQuotaTable();
+    return;
+  }
+  container.innerHTML = socios.map((s, idx) => `
+    <div class="card">
+      <div class="card-title">
+        <span>Sócio ${idx+1}</span>
+        ${socios.length > 1 ? `<button class="remove-btn" onclick="removeSocio(${s.id})">remover</button>` : ''}
+      </div>
+      <div class="grid">
+        <div class="field span2">
+          <label>Nome completo</label>
+          <input type="text" value="${s.nome}" oninput="updateSocio(${s.id},'nome',this.value)">
+        </div>
+        <div class="field">
+          <label>Nacionalidade</label>
+          <input type="text" value="${s.nacionalidade}" oninput="updateSocio(${s.id},'nacionalidade',this.value)">
+        </div>
+        <div class="field">
+          <label>Profissão</label>
+          <input type="text" value="${s.profissao}" oninput="updateSocio(${s.id},'profissao',this.value)" placeholder="Ex: empresário(a)">
+        </div>
+        <div class="field">
+          <label>Estado civil</label>
+          <select onchange="updateSocio(${s.id},'estadoCivil',this.value); renderSocios(); render();">
+            ${['Solteiro(a)','Casado(a)','Divorciado(a)','Viúvo(a)','União estável'].map(o=>`<option value="${o}" ${s.estadoCivil===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        ${s.estadoCivil==='Casado(a)' ? `
+        <div class="field">
+          <label>Regime de bens</label>
+          <select onchange="updateSocio(${s.id},'regimeBens',this.value)">
+            ${['Comunhão parcial de bens','Comunhão universal de bens','Separação de bens','Separação obrigatória de bens','Participação final nos aquestos'].map(o=>`<option value="${o}" ${s.regimeBens===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>` : ''}
+        <div class="field">
+          <label>Data de nascimento</label>
+          <input type="date" value="${s.nascimento}" oninput="updateSocio(${s.id},'nascimento',this.value)">
+        </div>
+        <div class="field">
+          <label>CPF</label>
+          <input type="text" value="${s.cpf}" oninput="updateSocio(${s.id},'cpf',this.value)" placeholder="000.000.000-00">
+        </div>
+        <div class="field">
+          <label>RG</label>
+          <input type="text" value="${s.rg}" oninput="updateSocio(${s.id},'rg',this.value)">
+        </div>
+        <div class="field">
+          <label>Órgão emissor</label>
+          <input type="text" value="${s.orgaoEmissor}" oninput="updateSocio(${s.id},'orgaoEmissor',this.value)" placeholder="SSP/PR">
+        </div>
+        <div class="field">
+          <label>CNH <span class="opt">(opcional)</span></label>
+          <input type="text" value="${s.cnh}" oninput="updateSocio(${s.id},'cnh',this.value)">
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input type="text" value="${s.email}" oninput="updateSocio(${s.id},'email',this.value)" placeholder="nome@email.com">
+        </div>
+        <div class="field">
+          <label>Telefone</label>
+          <input type="text" value="${s.telefone}" oninput="updateSocio(${s.id},'telefone',this.value)" placeholder="(41) 00000-0000">
+        </div>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+      <label style="margin-bottom:8px;">Endereço residencial</label>
+      <div class="grid g4">
+        <div class="field span2"><label>Logradouro</label><input type="text" value="${s.end_rua}" oninput="updateSocio(${s.id},'end_rua',this.value)"></div>
+        <div class="field"><label>Número</label><input type="text" value="${s.end_numero}" oninput="updateSocio(${s.id},'end_numero',this.value)"></div>
+        <div class="field"><label>Complemento</label><input type="text" value="${s.end_complemento}" oninput="updateSocio(${s.id},'end_complemento',this.value)"></div>
+        <div class="field span2"><label>Bairro</label><input type="text" value="${s.end_bairro}" oninput="updateSocio(${s.id},'end_bairro',this.value)"></div>
+        <div class="field"><label>Cidade</label><input type="text" value="${s.end_cidade}" oninput="updateSocio(${s.id},'end_cidade',this.value)"></div>
+        <div class="field"><label>UF</label><input type="text" value="${s.end_uf}" oninput="updateSocio(${s.id},'end_uf',this.value)" maxlength="2"></div>
+        <div class="field span4"><label>CEP</label><input type="text" value="${s.end_cep}" oninput="updateSocio(${s.id},'end_cep',this.value)" placeholder="00000-000"></div>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+      <label style="margin-bottom:8px;">Documentos</label>
+      <div class="field">
+        <label>Foto da CNH ou RG e CPF <span class="opt">(opc. — pode selecionar mais de um arquivo)</span></label>
+        <input type="file" accept="image/*,.pdf" multiple onchange="handleFileUpload(${s.id},this)">
+        ${s.docs.length > 0 ? s.docs.map((d, i) => `
+          <div class="doc-preview">📎 ${d.name} <button class="remove-btn" onclick="removeDoc(${s.id},${i})">remover</button></div>
+        `).join('') : ''}
+      </div>
+    </div>
+  `).join('');
+  renderAdminList();
+  renderQuotaTable();
+}
+
+function renderAdminList(){
+  const list = document.getElementById('admin-list');
+  if(socios.length === 0){
+    list.innerHTML = '<p class="empty-note">Adicione sócios para selecionar o(s) administrador(es).</p>';
+    return;
+  }
+  list.innerHTML = socios.map(s => `
+    <label class="admin-check">
+      <input type="checkbox" id="admin_${s.id}" onchange="render()">
+      ${s.nome ? s.nome : '(sócio sem nome preenchido)'}
+    </label>
+  `).join('');
+}
+
+function renderQuotaTable(){
+  const tbody = document.getElementById('quota-tbody');
+  if(socios.length === 0){
+    tbody.innerHTML = '<tr><td colspan="3" class="empty-note">—</td></tr>';
+    return;
+  }
+  const valorTotal = parseFloat(document.getElementById('c_valorTotal')?.value) || 0;
+  const valorNominal = parseFloat(document.getElementById('c_valorNominal')?.value) || 1;
+  const totalQuotas = valorNominal > 0 ? Math.round(valorTotal / valorNominal) : 0;
+
+  tbody.innerHTML = socios.map(s => {
+    const q = parseFloat(s.quotas) || 0;
+    const pct = totalQuotas > 0 ? ((q/totalQuotas)*100).toFixed(2) : '0.00';
+    return `<tr>
+      <td>${s.nome || '(sem nome)'}</td>
+      <td><input type="number" value="${s.quotas}" oninput="updateSocio(${s.id},'quotas',this.value)"></td>
+      <td>${pct}%</td>
+    </tr>`;
+  }).join('') + `<tr class="quota-total-row">
+      <td>Total capital: R$ ${valorTotal.toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
+      <td>${totalQuotas} quotas</td>
+      <td></td>
+    </tr>`;
+
+  const sumQuotas = socios.reduce((acc,s)=> acc + (parseFloat(s.quotas)||0), 0);
+  document.getElementById('quota-warn').style.display = (totalQuotas > 0 && sumQuotas !== totalQuotas) ? 'block' : 'none';
+}
+
+function render(){
+  renderQuotaTable();
+}
+
+function buildDataObject(){
+  return {
+    socios: socios.map(({id, ...rest}) => rest),
+    empresa: {
+      razaoSocial: document.getElementById('e_razaoSocial').value,
+      nomeFantasia: document.getElementById('e_nomeFantasia').value,
+      email: document.getElementById('e_email').value,
+      telefone: document.getElementById('e_telefone').value,
+      objetoSocial: document.getElementById('e_objetoSocial').value,
+      cnae: document.getElementById('e_cnae').value,
+      cnaesSecundarios: cnaesSecundarios.map(c => c.valor).filter(v => v && v.trim() !== ''),
+      indicacaoFiscal: document.getElementById('e_indicacaoFiscal').value,
+      metragem: document.getElementById('e_metragem').value,
+      endereco: {
+        rua: document.getElementById('e_end_rua').value,
+        numero: document.getElementById('e_end_numero').value,
+        complemento: document.getElementById('e_end_complemento').value,
+        bairro: document.getElementById('e_end_bairro').value,
+        cidade: document.getElementById('e_end_cidade').value,
+        uf: document.getElementById('e_end_uf').value,
+        cep: document.getElementById('e_end_cep').value
+      }
+    },
+    capitalSocial: {
+      valorTotal: parseFloat(document.getElementById('c_valorTotal').value) || 0,
+      valorNominalQuota: parseFloat(document.getElementById('c_valorNominal').value) || 0
+    },
+    administradores: socios.filter(s => document.getElementById(`admin_${s.id}`)?.checked).map(s => s.nome),
+    proLabore: document.querySelector('input[name="prolabore"]:checked')?.value,
+    geradoEm: new Date().toISOString()
+  };
+}
+
+function toggleConsent(){
+  const checked = document.getElementById('consent-check').checked;
+  document.getElementById('download-btn').disabled = !checked;
+  document.getElementById('email-btn').disabled = !checked;
+}
+
+function downloadJSON(){
+  const data = buildDataObject();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const nomeArquivo = (data.empresa.razaoSocial || 'contrato_social').replace(/[^a-z0-9]+/gi,'_').toLowerCase();
+  a.href = url;
+  a.download = `dados_${nomeArquivo}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  document.getElementById('status-msg').textContent = 'Arquivo baixado ✓ — agora clique em "Enviar por e-mail"';
+  setTimeout(()=> document.getElementById('status-msg').textContent = '', 5000);
+}
+
+function sendByEmail(){
+  const data = buildDataObject();
+  const razaoSocial = data.empresa.razaoSocial || '(razão social não preenchida)';
+  const subject = encodeURIComponent(`Dados para Contrato Social — ${razaoSocial}`);
+  const body = encodeURIComponent(
+    `Olá,\n\nSegue em anexo o arquivo com os dados preenchidos para elaboração do contrato social de "${razaoSocial}".\n\n` +
+    `IMPORTANTE: anexe o arquivo que você acabou de baixar antes de enviar este e-mail.\n\nObrigado.`
+  );
+  window.location.href = `mailto:gdlegal@excelenciacontabilidade.com.br?subject=${subject}&body=${body}`;
+}
+
+// init
+addSocio();
+renderCnaeSecundarios();
+render();
+</script>
+</body>
+</html>
